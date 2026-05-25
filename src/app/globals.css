@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@source "../components/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx}";
+
+/* --- Custom Base Overrides & Themes --- */
+@layer base {
+    body {
+        background-color: #060913;
+        color: #f3f4f6;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+        padding-bottom: 60px;
+    }
+}
+
+/* --- Scrollbar Customization --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #060913;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Custom Hardware-Accelerated Growth Animation for Chart --- */
+@keyframes growBar {
+    from {
+        height: 0;
+    }
+    to {
+        height: var(--bar-height);
+    }
+}
+
+/* Custom class to invoke keyframe in Chart components */
+.animate-grow-bar {
+    animation: growBar 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
